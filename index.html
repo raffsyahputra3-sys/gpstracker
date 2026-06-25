@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀 GPS Tracker Pro</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+</head>
+<body>
+    <!-- SIDEBAR MODERN -->
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">📍</div>
+                <div>
+                    <h1>GPS Tracker</h1>
+                    <span class="badge">LIVE</span>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon">🛰️</div>
+                    <div>
+                        <p class="stat-label">Satelit</p>
+                        <p class="stat-value" id="satellites">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📶</div>
+                    <div>
+                        <p class="stat-label">Signal</p>
+                        <p class="stat-value" id="signal">Strong</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div>
+                        <p class="stat-label">Update</p>
+                        <p class="stat-value" id="lastUpdate">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coords">
+                <div class="coord-box">
+                    <span class="coord-label">Latitude</span>
+                    <span class="coord-value" id="latitude">-</span>
+                </div>
+                <div class="coord-box">
+                    <span class="coord-label">Longitude</span>
+                    <span class="coord-value" id="longitude">-</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button onclick="refreshLocation()" class="btn-primary">
+                    🔄 Refresh Now
+                </button>
+                <a href="#" id="mapsLink" target="_blank" class="btn-outline">
+                    🗺️ Open in Maps
+                </a>
+            </div>
+
+            <div class="status-bar">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Connecting...</span>
+            </div>
+
+            <div class="footer-side">
+                <p>Powered by ESP32 + Firebase</p>
+            </div>
+        </aside>
+
+        <!-- MAP AREA -->
+        <main class="map-area">
+            <div id="map"></div>
+            <div class="map-overlay">
+                <span>🟢 Live Tracking Active</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
